@@ -25,10 +25,12 @@ public class Components {
 	public final List<Cpu> cpus;
 	public final List<Gpu> gpus;
 	public final List<Disk> disks;
+	public final List<Mobo> mobos;
 
-	public Components(List<Cpu> cpus, List<Gpu> gpus, List<Disk> disks) {
+	public Components(List<Cpu> cpus, List<Gpu> gpus, List<Disk> disks, List<Mobo> mobos) {
 		this.cpus = cpus;
 		this.gpus = gpus;
 		this.disks = disks;
+		this.mobos = mobos;
 	}
 }
