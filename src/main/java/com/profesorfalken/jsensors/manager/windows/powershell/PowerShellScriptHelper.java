@@ -168,14 +168,21 @@ class PowerShellScriptHelper {
 		code.append("  $hw.Update()").append(LINE_BREAK);
 		code.append("  Write-Output '[COMPONENT]'").append(LINE_BREAK);
 		code.append("  Write-Output (Get-JSensorsComponentType $hw.HardwareType)").append(LINE_BREAK);
-		code.append("  if ($hw.Name) { Write-Output ('Label: ' + $hw.Name) }").append(LINE_BREAK);
+		// Some hardware (NVMe disks) reports an empty name: use the type instead of leaving
+		// the component without a label
+		code.append("  $name = $hw.Name").append(LINE_BREAK);
+		code.append("  if ([string]::IsNullOrWhiteSpace($name)) { $name = $hw.HardwareType }").append(LINE_BREAK);
+		code.append("  Write-Output ('Label: ' + $name)").append(LINE_BREAK);
 		code.append("  foreach ($sensor in $hw.Sensors) {").append(LINE_BREAK);
 		code.append("    if ($null -eq $sensor.Value) { continue }").append(LINE_BREAK);
+		// A sensor without a name would be reported as a bare "Load :", several times
+		code.append("    $sensorName = $sensor.Name").append(LINE_BREAK);
+		code.append("    if ([string]::IsNullOrWhiteSpace($sensorName)) { $sensorName = [string]$sensor.SensorType }").append(LINE_BREAK);
 		code.append("    switch ($sensor.SensorType) {").append(LINE_BREAK);
-		code.append("      'Temperature' { Write-Output ('Temp ' + $sensor.Name + ': ' + $sensor.Value) }")
+		code.append("      'Temperature' { Write-Output ('Temp ' + $sensorName + ': ' + $sensor.Value) }")
 				.append(LINE_BREAK);
-		code.append("      'Fan' { Write-Output ('Fan ' + $sensor.Name + ': ' + $sensor.Value) }").append(LINE_BREAK);
-		code.append("      'Load' { Write-Output ('Load ' + $sensor.Name + ': ' + $sensor.Value) }").append(LINE_BREAK);
+		code.append("      'Fan' { Write-Output ('Fan ' + $sensorName + ': ' + $sensor.Value) }").append(LINE_BREAK);
+		code.append("      'Load' { Write-Output ('Load ' + $sensorName + ': ' + $sensor.Value) }").append(LINE_BREAK);
 		code.append("    }").append(LINE_BREAK);
 		code.append("  }").append(LINE_BREAK);
 		code.append("  foreach ($sub in $hw.SubHardware) { Write-JSensorsHardware $sub }").append(LINE_BREAK);
