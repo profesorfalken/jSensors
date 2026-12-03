@@ -1,6 +1,7 @@
-Open Hardware Monitor Web page: http://openhardwaremonitor.org/
-Open Hardware Monitor Source Code: https://github.com/openhardwaremonitor/openhardwaremonitor
-Open Hardware Monitor Contributors: https://github.com/openhardwaremonitor/openhardwaremonitor/graphs/contributors
+LibreHardwareMonitor Web page: https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+LibreHardwareMonitor Source Code: https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+LibreHardwareMonitor Contributors: https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/graphs/contributors
+LibreHardwareMonitor License: Mozilla Public License 2.0 (see LICENSE)
 
-Bundled version: 0.9.6 (December 2020), OpenHardwareMonitorLib.dll
-License: Mozilla Public License 2.0 (see LICENSE)
+LibreHardwareMonitor is a fork of Open Hardware Monitor, whose contributors are
+acknowledged at http://openhardwaremonitor.org/

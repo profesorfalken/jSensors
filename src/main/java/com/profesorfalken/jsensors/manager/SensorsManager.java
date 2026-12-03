@@ -170,18 +170,22 @@ public abstract class SensorsManager {
 	 * @return numeric value
 	 * @throws NumberFormatException when the value contains no number
 	 */
-	static double parseValue(String rawValue) {
-		String value = rawValue.trim().replace(',', '.');
+		static double parseValue(String rawValue) {
+		java.util.regex.Matcher matcher = java.util.regex.Pattern
+				.compile("[-+]?\\d+(?:[.,]\\d+)?").matcher(rawValue.trim());
 
-		try {
-			return Double.parseDouble(value);
-		} catch (NumberFormatException firstAttempt) {
-			// Units or extra text around the number, e.g. "33.85 C"
-			String digits = value.replaceAll("[^0-9.\\-]", "");
-			if (digits.isEmpty()) {
-				throw firstAttempt;
-			}
-			return Double.parseDouble(digits);
+		if (!matcher.find()) {
+			throw new NumberFormatException("No number in sensor value: " + rawValue);
 		}
+
+		String number = matcher.group();
+		// A comma is a decimal separator only when the value has no point
+		if (number.indexOf(',') >= 0 && number.indexOf('.') < 0) {
+			number = number.replace(',', '.');
+		} else {
+			number = number.replace(",", "");
+		}
+
+		return Double.parseDouble(number);
 	}
 }

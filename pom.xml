@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.profesorfalken</groupId>
 	<artifactId>jSensors</artifactId>
-	<version>4.0.0</version>
+	<version>4.0.1</version>
 	<packaging>jar</packaging>
 
 	<name>jSensors</name>
@@ -30,6 +30,8 @@
 
 	<scm>
 		<url>https://github.com/profesorfalken/jSensors.git</url>
+        <connection>scm:git:git://github.com/profesorfalken/jSensors.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/profesorfalken/jSensors.git</developerConnection>
 	</scm>
 
 	<build>

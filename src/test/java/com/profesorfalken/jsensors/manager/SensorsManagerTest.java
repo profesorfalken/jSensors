@@ -59,4 +59,12 @@ public class SensorsManagerTest {
 	public void testValueParsingRejectsText() {
 		SensorsManager.parseValue("Could not retrieve value");
 	}
+
+	@Test
+	public void testParseValueDoesNotConcatenateDigits() {
+		Assert.assertEquals(12.5, SensorsManager.parseValue("12,5 V (2)"), 0.0001);
+		Assert.assertEquals(30.85, SensorsManager.parseValue("30.85 C"), 0.0001);
+		Assert.assertEquals(-5.0, SensorsManager.parseValue("-5"), 0.0001);
+		Assert.assertEquals(0.0, SensorsManager.parseValue("0"), 0.0001);
+	}
 }
