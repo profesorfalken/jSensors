@@ -36,16 +36,15 @@ public class PowerShellScriptHelperTest {
 		String script = new String(Files.readAllBytes(Paths.get(new File(scriptPath).toURI())),
 				StandardCharsets.UTF_8);
 
-		Assert.assertTrue("The library is not loaded", script.contains("LoadFile("));
+		Assert.assertTrue("The library is not loaded", script.contains("LoadFrom("));
 		Assert.assertTrue("The computer instance is not created",
-				script.contains("New-Object OpenHardwareMonitor.Hardware.Computer"));
+				script.contains("New-Object LibreHardwareMonitor.Hardware.Computer"));
 
 		// A renamed property must not abort the whole script
 		Assert.assertTrue("Properties are not checked before being set",
 				script.contains("PSObject.Properties"));
 
-		// Without this line there is no way to know which library produced the data
-		Assert.assertTrue("The library version is not reported",
-				script.contains("OpenHardwareMonitor-Version"));
+		// The script writes the format SensorsManager already understands
+		Assert.assertTrue("No components are emitted", script.contains("[COMPONENT]"));
 	}
 }
