@@ -47,14 +47,14 @@ component type (batteries, WiFi cards, USB-C power supplies) are not reported.
 
 ## Installation ##
 
-To install jSensors you can add the dependecy to your software project management tool: http://mvnrepository.com/artifact/com.profesorfalken/jSensors/3.1.0
+To install jSensors you can add the dependecy to your software project management tool: http://mvnrepository.com/artifact/com.profesorfalken/jSensors/4.0.0
 
 For example, for Maven you have just to add to your pom.xml: 
 
      <dependency>
           <groupId>com.profesorfalken</groupId>
           <artifactId>jSensors</artifactId>
-          <version>3.1.0</version>
+          <version>4.0.0</version>
      </dependency>
 
 
@@ -101,7 +101,7 @@ On Windows the library keeps a PowerShell process open to read the sensors. Call
 
 ### Use as a standalone application ###
 
-First of all, download the JAR file containing all dependencies: https://repo1.maven.org/maven2/com/profesorfalken/jSensors/3.1.0/jSensors-3.1.0-jar-with-dependencies.jar
+First of all, download the JAR file containing all dependencies: https://repo1.maven.org/maven2/com/profesorfalken/jSensors/4.0.0/jSensors-3.1.0-jar-with-dependencies.jar
 
 Execute jSensors and get all sensors data: 
 
