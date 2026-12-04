@@ -29,6 +29,13 @@ jobs:
       - name: Build and test
         run: mvn -B -ntp verify
 
+      # If the PowerShell session is not closed the JVM never ends, which is exactly the
+      # bug 4.0.1 fixed: the step is red if the process hangs
+      - name: The standalone has to terminate
+        shell: bash
+        timeout-minutes: 5
+        run: java -jar target/*-jar-with-dependencies.jar --debug
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
