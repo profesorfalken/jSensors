@@ -59,6 +59,11 @@
 						<goals>
 							<goal>jar-no-fork</goal>
 						</goals>
+						<configuration>
+							<!-- The nine .NET assemblies are binary resources: they do not
+							     belong in the sources jar -->
+							<excludeResources>true</excludeResources>
+						</configuration>
 					</execution>
 				</executions>
 			</plugin>
