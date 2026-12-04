@@ -121,6 +121,10 @@ class PowerShellScriptHelper {
 	 *
 	 * @return folder created for this JVM
 	 */
+	static File extractLibrariesForTest() {
+		return extractLibraries();
+	}
+
 	private static synchronized File libraryFolder() {
 		if (libraryDirectory == null) {
 			try {

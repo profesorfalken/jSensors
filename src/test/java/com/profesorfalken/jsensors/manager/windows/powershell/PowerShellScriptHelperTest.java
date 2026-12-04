@@ -47,4 +47,26 @@ public class PowerShellScriptHelperTest {
 		// The script writes the format SensorsManager already understands
 		Assert.assertTrue("No components are emitted", script.contains("[COMPONENT]"));
 	}
+
+	/**
+	 * The libraries used to be extracted to a fixed folder and skipped when they already
+	 * existed, so a DLL planted there was loaded as is, and an old one survived an update.
+	 */
+	@Test
+	public void testLibrariesAreExtractedToAFreshFolderAndRestored() throws Exception {
+		File folder = PowerShellScriptHelper.extractLibrariesForTest();
+
+		Assert.assertTrue("Not a temporary folder: " + folder, folder.getName().startsWith("jsensors-lhm"));
+
+		File dll = new File(folder, "LibreHardwareMonitorLib.dll");
+		Assert.assertTrue("The library is not extracted", dll.exists());
+
+		// A missing or modified file has to be written again, not taken as valid
+		Assert.assertTrue("Cannot delete the library", dll.delete());
+		File restored = PowerShellScriptHelper.extractLibrariesForTest();
+
+		Assert.assertEquals("A new folder should not be created for the same run", folder, restored);
+		Assert.assertTrue("The library is not restored", dll.exists());
+		Assert.assertTrue("The restored library is empty", dll.length() > 1000);
+	}
 }
