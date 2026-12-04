@@ -148,7 +148,15 @@ public enum JSensors {
 		if (guiMode) {
 			GuiOutput.showOutput(overriddenConfig);
 		} else {
-			ConsoleOutput.showOutput(overriddenConfig);
+			try {
+				ConsoleOutput.showOutput(overriddenConfig);
+			} finally {
+				// The PowerShell session keeps threads and a process alive: without this the
+				// standalone never terminates on Windows
+				if (OSDetector.isWindows()) {
+					PowerShellOperations.GET.close();
+				}
+			}
 		}
 	}
 }

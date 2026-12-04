@@ -53,6 +53,8 @@ class PowerShellScriptHelper {
 
 	private static File tmpFile = null;
 
+	private static File libraryDirectory = null;
+
 	// Hides constructor
 	private PowerShellScriptHelper() {
 	}
@@ -91,18 +93,10 @@ class PowerShellScriptHelper {
 	 * Extracts the library and its dependencies to a folder, keeping their real names.
 	 */
 	private static File extractLibraries() {
-		File directory = new File(System.getProperty("java.io.tmpdir"), "jsensors-lhm");
-
-		if (!directory.exists() && !directory.mkdirs()) {
-			LOGGER.error("Cannot create the folder for the LibreHardwareMonitor libraries");
-			return directory;
-		}
+		File directory = libraryFolder();
 
 		for (String name : LIBRARIES) {
 			File target = new File(directory, name + ".dll");
-			if (target.exists()) {
-				continue;
-			}
 
 			try (InputStream resource = PowerShellScriptHelper.class.getResourceAsStream("/lib/win/" + name + ".dll")) {
 				if (resource == null) {
@@ -116,6 +110,28 @@ class PowerShellScriptHelper {
 		}
 
 		return directory;
+	}
+
+	/**
+	 * Folder that holds the libraries of this run.
+	 * <p>
+	 * A fixed folder was used before, and the files that already existed were skipped: a
+	 * DLL planted there by another process of the same user would be loaded — dangerous
+	 * when running elevated — and an old one survived an update of the library.
+	 *
+	 * @return folder created for this JVM
+	 */
+	private static synchronized File libraryFolder() {
+		if (libraryDirectory == null) {
+			try {
+				libraryDirectory = Files.createTempDirectory("jsensors-lhm").toFile();
+				libraryDirectory.deleteOnExit();
+			} catch (IOException ioex) {
+				LOGGER.error("Cannot create the folder for the LibreHardwareMonitor libraries", ioex);
+				libraryDirectory = new File(System.getProperty("java.io.tmpdir"), "jsensors-lhm");
+			}
+		}
+		return libraryDirectory;
 	}
 
 	private static String getPowerShellScript() {

@@ -62,7 +62,19 @@ public enum PowerShellOperations {
 	}
 
 	public String getRawSensorsData() {
-		return session().executeScript(PowerShellScriptHelper.generateScript()).getCommandOutput();
+		PowerShellResponse response = session()
+				.executeScript(PowerShellScriptHelper.generateScript());
+
+		// A timeout leaves the console with output that the next call would read as its
+		// own, so the session is discarded instead of returning a truncated response
+		if (response.isTimeout() || response.isError()) {
+			LOGGER.warn("PowerShell could not read the sensors (timeout: {}). Restarting the session.",
+					response.isTimeout());
+			close();
+			return "";
+		}
+
+		return response.getCommandOutput();
 	}
 
 	/**
