@@ -62,8 +62,16 @@ public enum PowerShellOperations {
 	}
 
 	public String getRawSensorsData() {
-		PowerShellResponse response = session()
-				.executeScript(PowerShellScriptHelper.generateScript());
+		PowerShellResponse response;
+		try {
+			response = session().executeScript(PowerShellScriptHelper.generateScript());
+		} catch (RuntimeException ex) {
+			// The session is invalid after a timeout or a dead process: drop it so the next
+			// call starts a new one instead of failing forever
+			LOGGER.warn("Cannot read the sensors from PowerShell. Restarting the session.", ex);
+			close();
+			return "";
+		}
 
 		// A timeout leaves the console with output that the next call would read as its
 		// own, so the session is discarded instead of returning a truncated response

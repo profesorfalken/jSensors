@@ -172,7 +172,7 @@ public abstract class SensorsManager {
 	 */
 		static double parseValue(String rawValue) {
 		java.util.regex.Matcher matcher = java.util.regex.Pattern
-				.compile("[-+]?\\d+(?:[.,]\\d+)?").matcher(rawValue.trim());
+				.compile("[-+]?\\d+(?:[.,]\\d+)?(?:[eE][-+]?\\d+)?").matcher(rawValue.trim());
 
 		if (!matcher.find()) {
 			throw new NumberFormatException("No number in sensor value: " + rawValue);

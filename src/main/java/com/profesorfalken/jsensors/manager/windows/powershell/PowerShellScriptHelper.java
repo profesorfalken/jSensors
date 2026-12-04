@@ -83,6 +83,7 @@ class PowerShellScriptHelper {
 
 	private static File createWriteTempFile(String script) throws IOException {
 		File scriptFile = File.createTempFile("jsensors_" + new Date().getTime(), ".ps1");
+		scriptFile.deleteOnExit();
 		try (FileWriter writer = new FileWriter(scriptFile)) {
 			writer.write(script);
 		}
@@ -92,7 +93,7 @@ class PowerShellScriptHelper {
 	/**
 	 * Extracts the library and its dependencies to a folder, keeping their real names.
 	 */
-	private static File extractLibraries() {
+	private static synchronized File extractLibraries() {
 		File directory = libraryFolder();
 
 		for (String name : LIBRARIES) {
@@ -104,6 +105,9 @@ class PowerShellScriptHelper {
 					continue;
 				}
 				Files.copy(resource, target.toPath(), StandardCopyOption.REPLACE_EXISTING);
+				// deleteOnExit() on the folder does not remove the files inside it, so
+				// every JVM left 2.9 MB of DLLs in the temp folder
+				target.deleteOnExit();
 			} catch (IOException ioex) {
 				LOGGER.error("Unexpected error extracting the library " + name, ioex);
 			}
@@ -133,6 +137,7 @@ class PowerShellScriptHelper {
 			} catch (IOException ioex) {
 				LOGGER.error("Cannot create the folder for the LibreHardwareMonitor libraries", ioex);
 				libraryDirectory = new File(System.getProperty("java.io.tmpdir"), "jsensors-lhm");
+				libraryDirectory.mkdirs();
 			}
 		}
 		return libraryDirectory;

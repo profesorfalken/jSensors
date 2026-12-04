@@ -66,7 +66,8 @@ public class JSensorsTest {
 
 	@Before
 	public void setUp() {
-		System.setProperty(org.slf4j.impl.SimpleLogger.DEFAULT_LOG_LEVEL_KEY, "TRACE");
+		// SLF4J 2 no expone la constante del backend; el nombre de la propiedad es estable
+		System.setProperty("org.slf4j.simpleLogger.defaultLogLevel", "TRACE");
 	}
 
 	@After

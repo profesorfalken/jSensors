@@ -41,7 +41,8 @@ Monitorize all the hardware sensors of your PC using Java
 
 Components are named after the sensor chip they come from (`coretemp`, `nvme`, `acpitz`,
 `it8728`...), which is what identifies them. Chips that do not map to a supported
-component type (batteries, WiFi cards, USB-C power supplies) are not reported.
+component type (batteries, WiFi cards, USB-C power supplies) are reported under
+`components.others`, so no sensor is lost.
 
 **IMPORTANT NOTE:** if you are getting 0.0 as temperature value, try to launch as Administrator
 
@@ -106,7 +107,7 @@ First of all, download the JAR file containing all dependencies: https://repo1.m
 Execute jSensors and get all sensors data: 
 
 ```
-    java -jar jsensors-3.0.0-jar-with-dependencies.jar
+    java -jar jSensors-4.0.1-jar-with-dependencies.jar
 ```
 
 This will generate a console output. 
@@ -115,7 +116,7 @@ This will generate a console output.
 It is also possible to show a simple gui with all the sensors data:
 
 ```
-    java -jar jsensors-3.0.0-jar-with-dependencies.jar --gui
+    java -jar jSensors-4.0.1-jar-with-dependencies.jar --gui
 ```
 
 Result:

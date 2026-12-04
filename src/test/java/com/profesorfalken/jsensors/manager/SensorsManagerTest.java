@@ -66,5 +66,8 @@ public class SensorsManagerTest {
 		Assert.assertEquals(30.85, SensorsManager.parseValue("30.85 C"), 0.0001);
 		Assert.assertEquals(-5.0, SensorsManager.parseValue("-5"), 0.0001);
 		Assert.assertEquals(0.0, SensorsManager.parseValue("0"), 0.0001);
+		// LibreHardwareMonitor writes small values in scientific notation
+		Assert.assertEquals(4.937174E-06, SensorsManager.parseValue("4.937174E-06"), 1E-12);
+		Assert.assertEquals(1.234568E+07, SensorsManager.parseValue("1.234568E+07"), 1.0);
 	}
 }
