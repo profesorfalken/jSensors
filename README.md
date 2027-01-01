@@ -12,6 +12,11 @@ Monitor hardware sensors from Java on Windows and Linux.
 Actively maintained. Latest release: 4.0.1 (December 2026). Java 8+; Windows
 and Linux. See [Releases](https://github.com/profesorfalken/jSensors/releases).
 
+## Guides ##
+
+- [Read CPU, GPU and disk temperatures in Java](https://profesorfalken.github.io/guides/read-cpu-temperature-java/)
+  — runnable example in [`examples/read-cpu-temperature-java`](examples/read-cpu-temperature-java).
+
 #### Windows Example Output ####
 
     Scanning sensors data...
